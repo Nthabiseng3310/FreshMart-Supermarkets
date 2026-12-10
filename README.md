@@ -1,9 +1,5 @@
 # FreshMart-Supermarkets
-This repository hosts the FreshMart suspermarkets analysis ///
 # FreshMart: Why Is Our Basket Getting Smaller?
-
-A business analysis project for the BrightLearn Data & AI Academy (Business Analysis module).
-Author: [Your name] | Date: [Month 2026]
 
 FreshMart is a fictional grocery chain with 42 stores in Gauteng, Western Cape and KwaZulu-Natal. Leadership noticed that more people were walking into the stores, but sales were not growing. The Head of Retail Operations had a hunch: "people are buying less per visit." My job was to check whether that is true, find where it is happening, work out why, and suggest what to do about it.
 
@@ -27,31 +23,17 @@ The hunch is right, but the reason is a bit different from what you might expect
 | `FreshMart_Report.pdf` | The written report (problem framing, hypotheses, data quality, findings, recommendations, monitoring) |
 | `FreshMart_Deck.pdf` | The 10-slide presentation for the steering group |
 | `Project_Plan.pdf` | My 3-week plan and Gantt chart, made in Canva |
-| `FreshMart_Dataset.xlsx` | The data from the course (Transactions, Stores, Stockouts). [Add it only if your course allows sharing it] |
-
-## How to run it
-
-1. Clone the repo and put `FreshMart_Dataset.xlsx` in the same folder as the notebook.
-2. Install what the notebook needs:
-   ```
-   pip install pandas matplotlib scipy openpyxl jupyter
-   ```
-3. Open the notebook and run all cells:
-   ```
-   jupyter notebook FreshMart_Basket_Analysis.ipynb
-   ```
-
-If your file has a different name or sits somewhere else, change the `FILE` variable at the top of the notebook.
+| `FreshMart_Dataset.xlsx` | The data from the course (Transactions, Stores, Stockouts).|
 
 ## How I approached it
 
-I kept the code simple on purpose so that someone who does not code much can still follow the steps.
+I kept the code simple.
 
 1. **Frame the question.** "Buying less per visit" can mean fewer rand or fewer items, so I measured both. Revenue is trips times average basket, so trips up 6.8% and basket down 10% gives revenue down about 3.9%. That arithmetic told me where to look.
-2. **Check the data.** I looked for missing values, duplicates, impossible numbers, broken store links and mismatched dates. The data turned out to be clean. The only blanks were meaningful ones: no customer ID means the shopper is not a loyalty member, and no competitor date means no competitor nearby. I kept those on purpose.
+2. **Checked the data.** I looked for missing values, duplicates, impossible numbers, broken store links and mismatched dates. The data turned out to be clean. The only blanks were meaningful ones: no customer ID means the shopper is not a loyalty member, and no competitor date means no competitor nearby. I kept those on purpose.
 3. **Build new columns.** Month, half-year, weekend flag, rand per item, and a trip type (top-up for 8 items or fewer, big shop for 9 or more). I chose 8 as the cut-off because the basket-size chart has two humps and 8 sits in the gap between them.
-4. **Look past the average.** I split trips into top-ups and big shops and separated the change in mix from the change in basket size. This is what showed that the average fell mainly because the mix moved.
-5. **Test the competing explanations.** For competitors, I compared each affected store 60 days before and after its competitor opened, against stores that never had one over the same dates. For stockouts, I compared affected and unaffected weekend days within the same six stores. I also checked store format, province, weekday, payment method and loyalty status.
+4. **Looked past the average.** I split trips into top-ups and big shops and separated the change in mix from the change in basket size. This is what showed that the average fell mainly because the mix moved.
+5. **Tested the competing explanations.** For competitors, I compared each affected store 60 days before and after its competitor opened, against stores that never had one over the same dates. For stockouts, I compared affected and unaffected weekend days within the same six stores. I also checked store format, province, weekday, payment method and loyalty status.
 
 ## Hypotheses: what held up and what did not
 
@@ -89,8 +71,5 @@ The report has the owners, effort, risks, success metrics and a monitoring dashb
 
 ## Tools
 
-Python (pandas, matplotlib, scipy) in Jupyter, a Claude-built slide deck and report, and Canva for the project plan. I used an AI assistant (Claude) to help build and write up parts of this work, and I went through the analysis and numbers myself so that I can explain and defend them. [Edit this line so it matches how you actually worked and what your course asks you to disclose.]
+Python (pandas, matplotlib, scipy) in Jupyter, a Claude-built slide deck and report, and Canva for the project plan. I used an AI assistant (Claude) to help build and write up parts of this work, and I went through the analysis and numbers myself so that I can explain and defend them.
 
-## Contact
-
-[Your name] | [LinkedIn or email]
